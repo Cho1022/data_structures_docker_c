@@ -88,7 +88,20 @@ int main()
 
 int insertSortedLL(LinkedList *ll, int item)
 {
-	/* add your code here */
+	 // 1. 현재 노드를 가리킬 포인터를 첫 번째 노드(head)로 설정
+    ListNode *cur = ll->head; 
+    int idx = 0;
+
+    // 2. cur가 가리키는 '노드'의 item을 확인하며 전진
+    // cur는 ListNode이므로 cur->item 접근이 가능합니다!
+    while (cur != NULL && cur->item < item) 
+    {
+        cur = cur->next; // 다음 노드로 이동
+        idx++;           // 인덱스 증가
+    }
+	insertNode(ll, idx, item);
+
+	return idx;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
